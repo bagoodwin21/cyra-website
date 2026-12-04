@@ -2,9 +2,11 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { ArrowLeft } from "lucide-react";
 import { Section } from "@/components/ui/section";
+import { buttonVariants } from "@/components/ui/button";
 import { buildMetadata } from "@/lib/seo";
 import { content } from "@/content/site-content";
 import { siteConfig } from "@/lib/site";
+import { cn } from "@/lib/utils";
 
 const { book } = content;
 
@@ -30,12 +32,33 @@ export default function ConsultationSchedulerPage() {
           {book.consult.schedulerIntro}
         </p>
       </div>
-      <div className="mx-auto mt-8 max-w-4xl">
-        <iframe
-          src={book.consult.bookingUrl}
-          title={book.consult.schedulerHeading}
-          className="h-[950px] w-full rounded-[3px] border border-border bg-background shadow-card"
-        />
+      {/* The scheduler opens in a new tab instead of an embed: OptiMantra's
+          card-entry fields (TokenEx) refuse to load inside another site's
+          frame, so payments inside an iframe fail with "Card entry took
+          too long to load" (Dec 2026). See the bookingUrl note in
+          site-content.ts before restoring the embed.
+          BACKUP — the original embed, if OptiMantra ever allows it again:
+          <div className="mx-auto mt-8 max-w-4xl">
+            <iframe
+              src={book.consult.bookingUrl}
+              title={book.consult.schedulerHeading}
+              className="h-[950px] w-full rounded-[3px] border border-border bg-background shadow-card"
+            />
+          </div>
+      */}
+      <div className="mx-auto mt-10 flex max-w-xl flex-col items-center gap-4">
+        <a
+          href={book.consult.bookingUrl}
+          target="_blank"
+          rel="noopener"
+          data-analytics-event="optimantra_open_click"
+          className={cn(buttonVariants({ variant: "accent", size: "lg" }), "w-full sm:w-auto")}
+        >
+          {book.consult.openCtaLabel}
+        </a>
+        <p className="text-center text-small text-foreground-muted">
+          {book.consult.openCtaNote}
+        </p>
       </div>
       <p className="mt-8 text-center text-small text-foreground-muted">
         {book.textPrompt}{" "}

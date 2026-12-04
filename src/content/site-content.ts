@@ -852,10 +852,24 @@ export const content = {
       )}. This covers the visit itself and does not include treatment. Ongoing care is a separate one-year membership: ${carePlanPricing.paymentCount} payments of ${formatUsd(
         carePlanPricing.monthlyPayment,
       )} through Cherry at 0% interest, or save ${upfrontSavingsPercent}% by paying in full.`,
-      // The OptiMantra patient-access booking link, embedded on the page.
+      // The OptiMantra patient-access booking link.
       // Only change this if OptiMantra gives you a new link.
+      // NOTE (Dec 2026): this used to be embedded on the page in an
+      // iframe. OptiMantra's new card-entry fields (TokenEx) refuse to
+      // load when OptiMantra is inside another site's frame, so every
+      // payment attempt failed with "Card entry took too long to load."
+      // The page now opens this link in a new tab instead, with
+      // OptiMantra as its own page, which the card fields allow. Do not
+      // re-embed unless OptiMantra confirms drmondona.com has been added
+      // to their allowed sites (ticket pending) AND a real card entry is
+      // verified working inside the embed.
       bookingUrl:
         "https://www.optimantra.com/optimus/om/patientaccess/servicesallV2?pid=OXlDYzY1TWMxTjd1RVJva0JjeUkrZz09&lid=VWtUQmM4YTlJQjR0dFk5YzFQQTdoUT09",
+      // The button that opens the scheduler in a new tab, and the
+      // reassurance line under it.
+      openCtaLabel: "Open the Booking Page",
+      openCtaNote:
+        "Scheduling and payment open in a new tab through OptiMantra, our secure patient portal. Have your calendar and card ready.",
     },
     // The live Calendly scheduling link embedded on this page (Discovery Call).
     calendlyUrl: "https://calendly.com/hello-drmondona/15min",
